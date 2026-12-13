@@ -1,7 +1,5 @@
 # Веб-технологии
 
-БГУИР · ФКСиС · ПОИТ
-
 ## 4-й семестр · февраль — июнь 2026 года
 
 | № | Работа на Python |
@@ -28,3 +26,7 @@ uv run --locked pytest -q labs/lab-01 labs/lab-02 labs/lab-03/tests.py
 ЛР6 использует отдельный [проект uv](semester-04/labs/lab-06/pyproject.toml). В каталоге работы скопируйте `.env.example` в `.env`, задайте пароли и случайное значение `JWT_SECRET`. Проверьте конфигурацию командой `docker compose -f docker-compose.yaml -f docker-compose.dev.yaml config --quiet`. Для запуска замените `config --quiet` на `up --build`. Веб-интерфейс доступен на порту 8000.
 
 В ЛР8 зависимости перечислены в [requirements.txt](semester-04/labs/lab-08/requirements.txt). Запускайте скрипты из каталога работы. Для MySQL нужны переменные `MYSQL_HOST`, `MYSQL_PORT`, `MYSQL_USER`, `MYSQL_PASSWORD`, `MYSQL_DATABASE`. Для отправки писем дополнительно нужны `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD` и `SMTP_FROM_EMAIL`.
+
+## Лицензия
+
+[WTFPL 2.0](LICENSE) распространяется только на собственные работы автора. Совместные работы и материалы других авторов в неё не входят.
