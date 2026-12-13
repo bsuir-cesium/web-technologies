@@ -1,0 +1,26 @@
+{% extends "auth/base.html" %}
+
+{% block title %}Вход — Storage{% endblock %}
+{% block heading %}Вход{% endblock %}
+
+{% block form %}
+<form method="post" action="/login">
+    <label>
+        Логин
+        <input type="text" name="username" value="{{ username|default('') }}" autofocus required maxlength="64">
+    </label>
+    <label>
+        Пароль
+        <input type="password" name="password" required>
+    </label>
+    <label class="inline-label">
+        <input type="checkbox" name="remember" value="true">
+        Запомнить меня на сутки
+    </label>
+    <button type="submit">Войти</button>
+</form>
+{% endblock %}
+
+{% block alt %}
+Нет аккаунта? <a href="/register">Создать</a>.
+{% endblock %}

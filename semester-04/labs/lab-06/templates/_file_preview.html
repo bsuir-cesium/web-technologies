@@ -1,0 +1,7 @@
+{% if file.is_image %}
+    <img class="preview-image" src="/files/{{ file.meta.id }}/preview" alt="{{ file.meta.original_name }}">
+{% elif file.is_text %}
+    <pre class="preview-text">{{ file.preview_text }}</pre>
+{% else %}
+    <span class="preview-placeholder">{{ file.meta.original_name.rsplit('.', 1)[-1]|upper if '.' in file.meta.original_name else 'BIN' }}</span>
+{% endif %}

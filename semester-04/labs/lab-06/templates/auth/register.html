@@ -1,0 +1,26 @@
+{% extends "auth/base.html" %}
+
+{% block title %}Регистрация — Storage{% endblock %}
+{% block heading %}Регистрация{% endblock %}
+
+{% block form %}
+<form method="post" action="/register">
+    <label>
+        Логин
+        <input type="text" name="username" value="{{ username|default('') }}" autofocus required maxlength="64">
+    </label>
+    <label>
+        Пароль
+        <input type="password" name="password" required minlength="6">
+    </label>
+    <label>
+        Подтверждение пароля
+        <input type="password" name="password_confirm" required minlength="6">
+    </label>
+    <button type="submit">Зарегистрироваться</button>
+</form>
+{% endblock %}
+
+{% block alt %}
+Уже есть аккаунт? <a href="/login">Войти</a>.
+{% endblock %}

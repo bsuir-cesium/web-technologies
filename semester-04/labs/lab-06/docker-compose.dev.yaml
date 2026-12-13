@@ -1,0 +1,14 @@
+services:
+  database:
+    ports:
+      - "127.0.0.1:3306:3306"
+
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: dev
+    volumes:
+      - ./src:/app/src
+      - ./templates:/app/templates
+      - ./static:/app/static

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Storage{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='style.css') }}">
+    {% block head %}{% endblock %}
+</head>
+<body>
+<header class="site-header">
+    <a class="site-title" href="/">Storage</a>
+    <nav class="site-nav">
+        {% block nav %}
+            {% if current_user %}
+                <span class="site-user">{{ current_user.username }}</span>
+                <form method="post" action="/logout" class="inline-form">
+                    <button type="submit">Выйти</button>
+                </form>
+            {% else %}
+                <a href="/login">Войти</a>
+                <a href="/register">Регистрация</a>
+            {% endif %}
+        {% endblock %}
+    </nav>
+</header>
+<main class="site-main">
+    {% block content %}{% endblock %}
+</main>
+{% block scripts %}{% endblock %}
+</body>
+</html>
